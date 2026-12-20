@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-20T00:00:00.000Z" agent="visio-diagrams-agent-skills v1.1.0" version="24.7.0" type="device">
+  <diagram id="swimlane-starter" name="Approval Process (LTR)">
+    <mxGraphModel dx="1100" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pool1" value="Purchase Approval Process (A4 Landscape)" style="swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=28;horizontalStack=0;fillColor=#0F172A;fontColor=#FFFFFF;strokeColor=#0F172A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="960" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="lane1" value="Requester" style="swimlane;html=1;startSize=26;horizontal=0;fillColor=#F8FAFC;fontColor=#0F172A;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool1">
+          <mxGeometry y="28" width="960" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="nStart" value="Start&#xa;Need Item" style="ellipse;whiteSpace=wrap;html=1;fillColor=#0F172A;fontColor=#FFFFFF;strokeColor=#0F172A;fontStyle=1;" vertex="1" parent="lane1">
+          <mxGeometry x="60" y="43" width="80" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nDraft" value="Draft Request&#xa;(SKU, Qty, Cost)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontColor=#0F172A;strokeColor=#185C37;strokeWidth=2;" vertex="1" parent="lane1">
+          <mxGeometry x="210" y="43" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nReject" value="Revise or Cancel" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;fontColor=#991B1B;strokeColor=#DC2626;" vertex="1" parent="lane1">
+          <mxGeometry x="480" y="43" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" value="Finance &amp; Procurement" style="swimlane;html=1;startSize=26;horizontal=0;fillColor=#FFFFFF;fontColor=#0F172A;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool1">
+          <mxGeometry y="174" width="960" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="nGate" value="Budget&#xa;OK?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;fontColor=#92400E;strokeColor=#D97706;strokeWidth=2;fontStyle=1;" vertex="1" parent="lane2">
+          <mxGeometry x="495" y="28" width="120" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="nPO" value="Issue Purchase Order" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;fontColor=#14532D;strokeColor=#185C37;strokeWidth=2;" vertex="1" parent="lane2">
+          <mxGeometry x="690" y="43" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="nEnd" value="End" style="ellipse;whiteSpace=wrap;html=1;fillColor=#185C37;fontColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=3;fontStyle=1;" vertex="1" parent="lane2">
+          <mxGeometry x="875" y="48" width="60" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F172A;" edge="1" parent="lane1" source="nStart" target="nDraft">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0F172A;" edge="1" parent="pool1" source="nDraft" target="nGate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;fontColor=#991B1B;fontStyle=1;" edge="1" parent="pool1" source="nGate" target="nReject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#185C37;fontColor=#14532D;fontStyle=1;" edge="1" parent="lane2" source="nGate" target="nPO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#185C37;" edge="1" parent="lane2" source="nPO" target="nEnd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
