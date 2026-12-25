@@ -1,32 +1,38 @@
-# Microsoft Visio, Draw.io, Drawings & Mermaid — Agent Skills (`v1.1.0` Experimental)
+# Microsoft Visio, Draw.io, Drawings & Mermaid — Agent Skills (`v2.1.0` Production)
 
-> **Dual-Platform Standalone Repo (`v1.1.0` — Experimental until user project QA):** Built for **BOTH Microsoft 365 AND Google Workspace** — distilled from **`119` verified YouTube videos (`77` EN / `42` AR)** via `YouTube Data API v3` (metadata & chapters only).
+> **Dual-Platform Standalone Repo (`v2.1.0` — Production):** Built for **Microsoft 365, Google Workspace, `draw.io`, Lucidchart, Mermaid & C4-PlantUML** — grounded in **`145` DocxNotebook playbook sources (`264/265` ready in DB = `99.6%`)** plus the **`119`-video YouTube CSV catalog (`77` EN / `42` AR)**.
 
-## What's New in `v1.1.0`
-- Added mandatory **STOP & ASK 6-Dimension Discovery Gate** inside `visio-diagrams-orchestrator`.
-- Expanded all 3 `references/playbook-and-videos.md` runbooks (`>= 4–6 KB` each) with BPMN 2.0 rules, Excel Data Visualizer schemas, Crow's Foot ERDs, Visio `<50 MB` splitting, Arabic RTL mirroring, and troubleshooting tables.
-- Added syntax-verified starter templates under `templates/` (5 Mermaid diagrams + valid `.drawio` XML).
+## What's New in `v2.1.0`
+- Added **Brand DNA Diagram Token Engine** [`templates/brand_dna_diagram.py`](templates/brand_dna_diagram.py) — extracts client logo colors & geometry (`sharp` / `balanced` / `rounded`) with WCAG `>= 4.5:1` verification and emits copy-ready **Mermaid `%%{init}%%`**, **`draw.io` style tokens**, and **Visio Data Graphics HEX + `40%` transparency JSON**.
+- Upgraded `visio-diagrams-orchestrator` to **1-Line Auto-Inference + 5 High-Impact Diagram Questions + Context Adaptation Matrix + Anti-Spaghetti-Diagram Craft Gate**.
 
-## Skills (`3`)
+## Skills (`6`)
 | # | Skill | Purpose |
 | :-: | :--- | :--- |
-| 1 | [`visio-diagrams-orchestrator`](skills/visio-diagrams-orchestrator/SKILL.md) | 6-dim discovery router for Visio (`<50 MB` web cap), draw.io, Google Drawings & Mermaid. |
-| 2 | [`visio-bpmn-org-charts-and-erd`](skills/visio-bpmn-org-charts-and-erd/SKILL.md) | Swimlane BPMN 2.0, Excel Data Visualizer Org Charts, Crow's Foot ERDs & `<50 MB` splitting. |
-| 3 | [`drawio-google-drawings-and-mermaid`](skills/drawio-google-drawings-and-mermaid/SKILL.md) | Git-versioned Mermaid (`flowchart`/`sequence`/`er`/`state`) & editable `.drawio.svg`/XML workflows. |
+| 1 | [`visio-diagrams-orchestrator`](skills/visio-diagrams-orchestrator/SKILL.md) | Brand DNA gate, 5 high-impact questions & router across all 6 skills. |
+| 2 | [`visio-bpmn-org-charts-and-erd`](skills/visio-bpmn-org-charts-and-erd/SKILL.md) | BPMN 2.0 swimlanes, Org Charts, Crow's Foot ERDs, body-glue connectors & `<50 MB` split. |
+| 3 | [`visio-data-visualizer-and-data-graphics`](skills/visio-data-visualizer-and-data-graphics/SKILL.md) | Excel->Visio Data Visualizer sync, Data Checker, `Emp_ID` photos, Shape Data & `Color by value`. |
+| 4 | [`visio-dfd-floorplans-and-c4-architecture`](skills/visio-dfd-floorplans-and-c4-architecture/SKILL.md) | Gane-Sarson DFD, Software/DB UML & ERD, scaled Metric/US Floor Plans & C4-PlantUML. |
+| 5 | [`drawio-google-drawings-and-mermaid`](skills/drawio-google-drawings-and-mermaid/SKILL.md) | Git-native Mermaid, editable `.drawio.svg` XML, Google Drawings & Confluence/Jira. |
+| 6 | [`ai-text-to-diagram-and-drawio-mermaid-automation`](skills/ai-text-to-diagram-and-drawio-mermaid-automation/SKILL.md) | Editable `Insert > Mermaid`, Brand DNA styling, AI prompts, `drawio-mcp` & Lucidchart rollups. |
 
 ## Starter Templates (`templates/`)
 | File | Format | Contents |
 | :--- | :---: | :--- |
-| [`templates/enterprise_mermaid_pack.md`](templates/enterprise_mermaid_pack.md) | Mermaid | 5 valid diagrams: swimlane flowchart, API sequence, Crow's Foot ER, state machine, architecture |
-| [`templates/drawio_minimal_starter.drawio`](templates/drawio_minimal_starter.drawio) | XML | Valid `draw.io` A4 Landscape purchase-approval swimlane (`ElementTree` verified) |
+| [`templates/brand_dna_diagram.py`](templates/brand_dna_diagram.py) | Python | Logo/HEX -> WCAG-verified Mermaid init, `draw.io` style tokens & Visio HEX+40% JSON |
+| [`templates/visio_data_visualizer_schema.csv`](templates/visio_data_visualizer_schema.csv) | CSV | Validated 7-column `tblProcess` Excel->Visio Data Visualizer starter |
+| [`templates/c4_context_starter.puml`](templates/c4_context_starter.puml) | PlantUML | Balanced Level-1 C4-PlantUML Context diagram |
+| [`templates/enterprise_mermaid_pack.md`](templates/enterprise_mermaid_pack.md) | Mermaid | 5 enterprise diagrams (swimlane, sequence, ER, state, architecture) |
+| [`templates/drawio_minimal_starter.drawio`](templates/drawio_minimal_starter.drawio) | XML | Valid `draw.io` A4 Landscape purchase-approval swimlane |
 
-## Core Rules & OSS References
-Prefer **Mermaid** in Git/Markdown for living software & architecture diagrams; use **Visio / draw.io** for printable BPMN swimlanes (`<50 MB` Visio Online ceiling). Zero unlabeled branches or orphan connectors.
+## Core Rules & Quick CLI
+```powershell
+python templates/brand_dna_diagram.py --logo path\to\logo.png --name "Client" --out brand_tokens.md
+python templates/brand_dna_diagram.py --primary-hex "#185C37" --geometry sharp
+```
+Prefer **Mermaid / C4-PlantUML** in Git; **Visio / `draw.io`** for printable BPMN (`<= 15-25` nodes/view, `<50 MB` Visio Online cap). Mirror Arabic RTL (`View Direction > Right-to-Left` / `flowchart RL`).
 
-**OSS & Official:** `mermaid-js/mermaid` · `jgraph/drawio`
-
-## Connected 12-Repo Office Ecosystem
-See [`docs/guides/OFFICE_ECOSYSTEM_INDEX.md`](docs/guides/OFFICE_ECOSYSTEM_INDEX.md) — links to **Excel/Sheets (`28`)**, **PowerPoint/Slides (`27`)**, **Access/SharePoint (`12`)**, plus all 9 standalone dual-platform repos.
+**OSS & Official:** `mermaid-js/mermaid` · `jgraph/drawio` · `plantuml-stdlib/C4-PlantUML`
 
 ## Install (`-Lean`)
 ```powershell
@@ -35,10 +41,8 @@ cd visio-diagrams-agent-skills
 .\scripts\install-skills.ps1 -Lean -Force
 ```
 
-## Guide PDF (EN + AR RTL)
-- [`docs/visio-diagrams-agent-skills_Guide.pdf`](docs/visio-diagrams-agent-skills_Guide.pdf) — Illustrated `v1.1.0` EN + native Arabic RTL summary (Visio 50 MB web cap, draw.io/Mermaid parity, 3 skills, starter templates & top verified videos).
-
-## Research Catalog
+## Docs & Catalog
+- [`docs/DOCXNOTEBOOK_DISTILLED_PLAYBOOK.md`](docs/DOCXNOTEBOOK_DISTILLED_PLAYBOOK.md) · [`docs/guides/OFFICE_ECOSYSTEM_INDEX.md`](docs/guides/OFFICE_ECOSYSTEM_INDEX.md) · [`docs/visio-diagrams-agent-skills_Guide.pdf`](docs/visio-diagrams-agent-skills_Guide.pdf)
 - [`data/research_catalogs/visio-diagrams-agent-skills_youtube_catalog.csv`](data/research_catalogs/visio-diagrams-agent-skills_youtube_catalog.csv) (`119` videos)
 
 MIT License © 2026 **Husam Jad** · `husam.jad@outlook.com`

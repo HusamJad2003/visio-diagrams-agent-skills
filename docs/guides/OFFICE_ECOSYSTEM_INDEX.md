@@ -13,6 +13,6 @@ Every Microsoft / Google app pair lives in its **own standalone GitHub repositor
 | 7 | `onenote-keep-agent-skills` | **OneNote + Keep / NotebookLM** | `v1.0.0` Experimental | https://github.com/HusamJad2003/onenote-keep-agent-skills |
 | 8 | `powerbi-looker-agent-skills` | **Power BI + Looker Studio** | `v1.0.0` Experimental | https://github.com/HusamJad2003/powerbi-looker-agent-skills |
 | 9 | `project-planner-agent-skills` | **MS Project / Planner + Sheets Gantt** | `v1.0.0` Experimental | https://github.com/HusamJad2003/project-planner-agent-skills |
-| 10 | `visio-diagrams-agent-skills` | **Visio + draw.io / Drawings / Mermaid** | `v1.0.0` Experimental | https://github.com/HusamJad2003/visio-diagrams-agent-skills |
+| 10 | `visio-diagrams-agent-skills` | **Visio + draw.io / Drawings / Mermaid / C4** | `v2.1.0` Production (`6` skills) | https://github.com/HusamJad2003/visio-diagrams-agent-skills |
 | 11 | `publisher-design-agent-skills` | **Publisher EOL → Word/PPT + Slides/Canva** | `v1.0.0` Experimental | https://github.com/HusamJad2003/publisher-design-agent-skills |
-| 12 | `megastat-stats-agent-skills` | **MegaStat + ToolPak + Sheets/Python Stats** | `v1.0.0` Experimental | https://github.com/HusamJad2003/megastat-stats-agent-skills |
+| 12 | `megastat-stats-agent-skills` | **MegaStat + ToolPak + Sheets/Python Stats** | `v2.1.0` Production (`6` skills) | https://github.com/HusamJad2003/megastat-stats-agent-skills |

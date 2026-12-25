@@ -1,0 +1,10 @@
+Process Step ID,Process Step Description,Next Step ID,Connector Label,Shape Type,Function,Phase
+P010,Submit Purchase Request,P020,,Start,Requester,Intake
+P020,Validate Request Completeness,P030,Valid,Process,Requester,Intake
+P030,Budget Available?,"P040,P050","Yes,No",Decision,Finance,Review
+P040,Approve Purchase Order,P060,,Process,Finance,Approval
+P050,Return with Deficit Note,P070,,Process,Requester,Intake
+P060,Issue PO to Vendor,P080,,Process,Procurement,Execute
+P070,Request Cancelled,,,End,Requester,Close
+P080,Confirm Delivery & Invoice,P090,,Subprocess,Procurement,Execute
+P090,Order Completed,,,End,Procurement,Close

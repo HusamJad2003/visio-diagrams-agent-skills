@@ -1,70 +1,68 @@
-# visio-diagrams-orchestrator — Dual-Platform Playbook, Limits & Video Library (`v1.1.0` Experimental)
+# visio-diagrams-orchestrator — Brand DNA, Context Adaptation & Playbook (`v2.1.0` Production)
 
-Master routing guide, official Microsoft/Google/draw.io limits, Arabic RTL rules, and verified video references distilled from **`119` YouTube videos (`77` EN / `42` AR)**.
+Master art-direction, routing, and official platform limits guide for **Microsoft Visio**, **`draw.io`**, **Lucidchart**, **Google Drawings**, **C4-PlantUML**, and **Mermaid** (`145` DocxNotebook playbook sources / `264/265` DB ready = `99.6%`; `119`-video CSV: `77` EN / `42` AR).
 
 ---
 
-## 1. Platform Selection Matrix (Microsoft Visio ↔ Google Drawings ↔ draw.io ↔ Mermaid)
+## 1. Brand DNA Workflow (Zero Generic Blue Diagrams!)
 
-| Criterion | Microsoft Visio (Plan 2 / Web) | Google Drawings | diagrams.net (`draw.io`) | Mermaid (Markdown / Git) |
+1. **Vision Inspection:** When the user provides a logo or brand reference, inspect it visually (`read_file`) to observe corner sharpness (`sharp` architectural vs `balanced` corporate vs `rounded` modern), stroke weight, and dominant brand hues.
+2. **Automated Token Generation:** Run [`../../../templates/brand_dna_diagram.py`](../../../templates/brand_dna_diagram.py):
+   ```powershell
+   python templates/brand_dna_diagram.py --logo path\to\logo.png --name "Client" --out brand_diagram_tokens.md
+   ```
+   *(Or pass `--primary-hex "#185C37"` when no logo file exists.)*
+3. **Apply Everywhere:**
+   - **Mermaid:** Paste generated `%%{init: {'theme':'base', 'themeVariables': {...}}}%%` above the diagram.
+   - **`draw.io`:** Apply generated `rounded`, `arcSize`, `fillColor`, `strokeColor`, and WCAG `fontColor` style strings.
+   - **Visio:** Paste generated `Color by value` HEX codes at **`40%` transparency** (`Data > Advanced Data Graphics > Create Data Graphic...`).
+
+---
+
+## 2. Context Adaptation Matrix (`5` Core Diagram Contexts)
+
+| Context | Primary Tool | Max Density / View | Visual Language & Motion/Layout | Banned Cliché |
 | :--- | :--- | :--- | :--- | :--- |
-| **Best For** | Enterprise BPMN, CAD floorplans, Excel Data Visualizer, SharePoint SOPs | Quick inline Google Docs sketches, simple org boxes | Cross-platform desktop/web BPMN, AWS/Azure/GCP icons, editable XML | Living RFCs, ADRs, sequence, ER, state & architecture docs in Git |
-| **Version Control (Diff)** | Binary `.vsdx` (no text diff) | Cloud only (version history) | XML `.drawio` (diffable!) | **Plain-text native PR diffs** |
-| **Offline Desktop** | Windows desktop (`Plan 2`) | Browser-focused | **Free desktop app** (Win/Mac/Linux) | VS Code / CLI (`mmdc`) |
-| **Excel/Sheets Sync** | Native **Data Visualizer** (Excel → Flowchart) | Manual / Apps Script | CSV import → auto-layout | Scripted generation from CSV/SQL |
-| **License Cost** | Paid M365 add-on (`Plan 1`/`2`) | Free w/ Google account | **Free / Open Source** | **Free / Open Source** |
-| **Arabic RTL Support** | Good (manual flip of swimlanes) | Good (textbox alignment) | Good (explicit `rtl=1` / align right) | Variable — verify viewer shaping! |
-| **Print Export** | Multi-page tiled vector PDF/SVG | PDF / PNG / SVG | Vector PDF / SVG / PNG (transparent) | SVG / PDF / PNG via `mmdc` |
-
-### Fast Routing Rule
-- Living engineering documentation / GitHub README / ADRs → **`drawio-google-drawings-and-mermaid`** (Mermaid first!).
-- Printable multi-role BPMN, org charts from Excel HR data, physical network/ERD compliance packs → **`visio-bpmn-org-charts-and-erd`**.
-- External contractors lacking Visio licenses → **`draw.io` `.drawio` XML** (imports `.vsdx` and exports crisp vector PDF/SVG!).
+| **Executive Value-Stream** | Visio / `draw.io` / Mermaid | `5–9` high-level stages + KPI strip | Brand-matched horizontal flow, wide breathing room, bottleneck badge | Dumping 60 operational micro-tasks onto 1 board slide |
+| **Compliance BPMN Audit** | Visio `.vsdx` / `draw.io` | `12–20` tasks across `3–5` role lanes | Strict BPMN 2.0 XOR/AND gateways, owner roles, version/owner legend | Unlabeled decision diamonds or personal names in lanes |
+| **Cloud C4 Architecture** | `C4-PlantUML` / Mermaid | `1` C4 level per file (`<= 25` nodes) | Clean protocol/port labels (`HTTPS/443`, `TCP`), Git-versioned source | Mixing Context users with SQL table columns on 1 canvas |
+| **Office / Home Floor Plan** | Visio (`Floor Plan` Metric/US) | `1` floor/zone per page | Locked drawing scale, `150 DPI` flattened CAD layer, unmirrored north-arrow | Drawing unscaled boxes or mirroring `m²`/`ft²` in RTL |
+| **HR Org Chart** | Visio `Organization Chart Wizard` | `<= 25` per page (split by division!) | `Emp_ID` photo mapping, closed Excel source, `A3 Landscape` if dense | Hand-drawing boxes that break on first headcount change |
 
 ---
 
-## 2. Official Quotas & Hard Platform Limits
+## 3. Anti-Spaghetti-Diagram Craft Gate (Mandatory Before Delivery)
 
-| Platform | Limit / Constraint | Mitigation |
-| :--- | :--- | :--- |
-| **Visio for the Web (SharePoint/Teams)** | **`50 MB` max `.vsdx` upload/view** (typical practical ceiling) | Split multi-department models into linked sub-process files; compress embedded raster images to 150 DPI |
-| **Visio Desktop vs Plan 1 Web** | Plan 1 lacks full CAD import, VBA macros, custom Stencil authoring & Data Linking | Confirm license tier during Discovery Gate before designing Excel-linked refresh diagrams |
-| **Google Drawings** | No native swimlane auto-routing, no multi-page tabs, no BPMN validator | Switch to `draw.io` (Google Drive add-on) or Lucidchart for >15-node diagrams |
-| **Mermaid (`mermaid-js`)** | Very large graphs (`>100` nodes) become unreadable spaghetti in GitHub preview | Split into Domain Overview + `subgraph` drill-down diagrams (`<= 25–30` nodes per diagram) |
-| **Starter Templates** | Ready-to-copy valid diagrams in [`../../templates/`](../../../templates/) | `enterprise_mermaid_pack.md` (5 diagrams) + `drawio_minimal_starter.drawio` |
-
----
-
-## 3. Arabic RTL & BiDi Diagram Rules
-
-1. **Reading Flow Mirroring:** Mirror process flow **right-to-left** (`flowchart RL` in Mermaid, Start node on the **RIGHT** in Visio/draw.io, End node on the **LEFT**).
-2. **Swimlane Header Placement:** Keep cross-functional swimlane role labels on the **right edge** for Arabic horizontal lanes (or top edge for vertical columns ordered right-to-left).
-3. **BiDi Mixed Tokens:** Never mix raw Latin acronyms (`API`, `SKU-01`, `ERP`) and Arabic punctuation in narrow boxes — wrap Latin IDs in parentheses or put English technical codes on a clean second line (`<br/>`).
-4. **Font Selection:** Use `Segoe UI`, `Cairo`, `Tajawal`, or `Noto Sans Arabic` installed on the exporting machine so Arabic letters remain joined in PDF/SVG exports (avoid Helvetica/DejaVu Sans fallbacks!).
-5. **Mermaid RTL Check:** Confirm target renderer (GitHub, Notion, MkDocs, VS Code) renders joined Arabic text cleanly before finalizing; if SVG clips Arabic widths, increase node padding or export via Chromium-backed `draw.io`.
+1. **View Cap:** Split any graph exceeding **`15–25` nodes** into Overview + linked Sub-Process / `subgraph` drill-downs.
+2. **Straight Orthogonal Flow:** Glue connectors to **shape bodies** (`[_58unU7iLWw]`), align via `Home > Arrange > Align` + `Distribute` (`[EuWLS-s5zbY]`), and order swimlanes to minimize cross-lane jumps.
+3. **Zero Ambiguity:** Exactly 1 Start, clear End states, **100%** of decision branches labeled (`Yes`/`No` or guard), zero orphan connectors.
+4. **WCAG & Colorblind Safety:** Maintain **`>= 4.5:1`** text contrast on node fills/strokes (`brand_dna_diagram.py` verifies automatically); never rely on red/green fill *alone* — pair status colors with text or icon markers!
+5. **Visio `<50 MB` Web Cap:** Audit `visio/media/`, compress images to `150 DPI`, split `> 12–15` pages into linked SharePoint sub-files.
+6. **Arabic RTL & BiDi:** `View > View Direction > Right-to-Left` (`[56upl-GYflU]`), `flowchart RL`, `align=right;direction=rtl;`, widen boxes `+20%`, keep `Segoe UI`/`Cairo`/`Tajawal`, isolate Latin acronyms (`API`, `PK`, `FK`).
 
 ---
 
-## 4. Troubleshooting Common Diagram Defects
+## 4. Full 6-Skill Routing & Official Limits
 
-| Symptom | Root Cause | Fix |
-| :--- | :--- | :--- |
-| Visio Web refuses to open `.vsdx` | File `> 50 MB` or unsupported legacy `.vsd` format | Convert `.vsd → .vsdx`, strip uncompressed screenshots, split pages by department |
-| Mermaid syntax error in GitHub | Unquoted `()`, `[]`, `:`, or HTML tags inside node labels | Quote labels: `id["Validate Order (VAT 15%)"]`; avoid `<script>` or raw `<br>` conflicts |
-| Arrow spaghetti crossing shapes | Too many cross-lane loops or bidirectional edges | Re-order swimlanes by handoff frequency; split sub-processes using Off-Page Reference nodes |
-| Arabic text disconnected in PDF export | Renderer lacks HarfBuzz/RTL font shaping | Switch export engine to Visio Desktop, Chrome/draw.io vector PDF, or embedded Cairo/Segoe UI font |
-| Connectors detached when moving boxes | Lines snapped to grid/background instead of shape glue ports | Enable **Snap & Glue** (Visio) / **Connection Points** (`draw.io`) and drag until green/blue anchor glows |
+| # | Skill | Domain |
+| :-: | :--- | :--- |
+| 1 | `visio-diagrams-orchestrator` | Brand DNA gate, 5 high-impact questions & routing |
+| 2 | `visio-bpmn-org-charts-and-erd` | BPMN 2.0 swimlanes, Org Charts, Crow's Foot ERDs, body-glue connectors, `<50 MB` split |
+| 3 | `visio-data-visualizer-and-data-graphics` | Excel->Visio Data Visualizer, Data Checker, `Emp_ID` photos, Shape Data, `Color by value` |
+| 4 | `visio-dfd-floorplans-and-c4-architecture` | Gane-Sarson DFD, Software/DB UML & ERD, scaled Metric/US Floor Plans, C4-PlantUML |
+| 5 | `drawio-google-drawings-and-mermaid` | Git Mermaid, `.drawio.svg` XML, Google Drawings limits, Confluence/Jira embedding |
+| 6 | `ai-text-to-diagram-and-drawio-mermaid-automation` | Editable `Insert > Mermaid`, AI Text-to-Diagram, `drawio-mcp`, Lucidchart rollups, RTL |
+
+- **OneDrive Storage (Visio Plan 1/2):** `2 GB` (`[uGuOFu8U4ec]`) · **Visio Online:** `< 50 MB` `.vsdx` · **Custom Import Wizard:** `5` steps (`[jT_R17Oqggs]`) · **AI Diagram Types:** up to `44` (`[9ayq4Xw5MFs]`) · **C4 Levels:** `4` (`[Tf3eNaB-LGs]`).
 
 ---
 
-## 5. Top Verified YouTube Videos (from `119`-video CSV: `77` EN / `42` AR)
-- [Microsoft Visio - Tutorial for Beginners in 13 MINUTES! [FULL GUIDE]](https://www.youtube.com/watch?v=gDkTSoLI-NY) — *Skills Factory* (`503,353`v, `EN`)
-- [The Only BPMN Tutorial You Will Ever Need To Watch (For Beginners)](https://www.youtube.com/watch?v=Eutdbh03W5k) — *Stefano - The Agile Business Analyst* (`316,556`v, `EN`)
-- [BPMN diagram tutorial](https://www.youtube.com/watch?v=6Juh83sxKkQ) — *Lucid Software* (`88,682`v, `EN`)
-- [Creating a Process Diagram in Visio from Excel 2023](https://www.youtube.com/watch?v=BDk_FUuHPzA) — *MyExcelOnline.com* (`47,799`v, `EN`)
-- [Creating a Flowchart in Microsoft Visio](https://www.youtube.com/watch?v=g_ssf0vvvgg) — *MyExcelOnline.com* (`32,125`v, `EN`)
-- [رسم المخططات بإستخدام برنامج مايكروسوفت visio](https://www.youtube.com/watch?v=okbtF9Wzqeg) — *عبد المطلب العبور* (`90,639`v, `AR`)
-- [1. ما هو برنامج مايكروسوف What's Microsoft Visio](https://www.youtube.com/watch?v=qFdnLTPrY-U) — *تكنو U* (`51,366`v, `AR`)
-- [تعلم برنامج Microsoft Visio للمبتدئين](https://www.youtube.com/watch?v=WtvsjuazpNM) — *Electrical Engineers Planet* (`15,404`v, `AR`)
-
-**Official & OSS References:** `mermaid-js/mermaid` · `jgraph/drawio` · Microsoft Visio Data Visualizer docs
+## 5. Top Verified YouTube Videos
+- `[gDkTSoLI-NY]` — Microsoft Visio - Tutorial for Beginners in 13 MINUTES! (*Skills Factory*, `503,353`v, `EN`)
+- `[Eutdbh03W5k]` — The Only BPMN Tutorial You Will Ever Need To Watch (`316,556`v, `EN`)
+- `[6Juh83sxKkQ]` — BPMN diagram tutorial (*Lucid Software*, `88,682`v, `EN`)
+- `[BDk_FUuHPzA]` — Creating a Process Diagram in Visio from Excel 2023 (`47,799`v, `EN`)
+- `[O-7NqDM4c7s]` — Color your Visio BPMN diagram with Excel (`Color by value`, HEX, `40%`)
+- `[okbtF9Wzqeg]` — رسم المخططات بإستخدام برنامج مايكروسوفت visio (`90,639`v, `AR`)
+- `[qFdnLTPrY-U]` — 1. ما هو برنامج مايكروسوفت Visio (`51,366`v, `AR`)
+- `[WtvsjuazpNM]` — تعلم برنامج Microsoft Visio للمبتدئين (`15,404`v, `AR`)

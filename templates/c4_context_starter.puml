@@ -1,0 +1,23 @@
+@startuml enterprise-platform-context
+!includeurl https://raw.githubusercontent.com/RicardoNiepel/C4-PlantUML/release/1/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title System Context Diagram - Enterprise Order Platform
+
+Person(customer, "Customer", "Submits orders and tracks delivery status.")
+Person(ops_agent, "Operations Analyst", "Reviews exceptions, approvals, and SLA metrics.")
+
+System(order_platform, "Order Management Platform", "Validates requests, manages approvals, and coordinates fulfillment.")
+
+System_Ext(payment_gw, "Payment Gateway", "Processes card/bank authorizations and refunds.")
+System_Ext(erp_sys, "ERP & Accounting", "Stores ledger entries, inventory, and invoices.")
+System_Ext(notify_svc, "Email & Messaging Service", "Sends order confirmations and escalation alerts.")
+
+Rel(customer, order_platform, "Submits orders & checks status", "HTTPS")
+Rel(ops_agent, order_platform, "Approves exceptions & audits KPIs", "HTTPS")
+Rel(order_platform, payment_gw, "Authorizes & settles payments", "HTTPS/JSON")
+Rel(order_platform, erp_sys, "Posts invoices & reserves stock", "HTTPS/REST")
+Rel(order_platform, notify_svc, "Triggers notifications", "SMTP/API")
+
+@enduml

@@ -1,4 +1,4 @@
-# visio-bpmn-org-charts-and-erd — BPMN, Org Chart, ERD & Visio `<50 MB` Guide (`v1.1.0` Experimental)
+# visio-bpmn-org-charts-and-erd — BPMN, Org Chart, ERD & Visio `<50 MB` Guide (`v2.0.0` Production)
 
 Production modeling standards for printable SOPs, compliance flowcharts, HR organization hierarchies, and relational database ERDs across **Microsoft Visio** and **diagrams.net (`draw.io`)**.
 
@@ -10,39 +10,43 @@ Production modeling standards for printable SOPs, compliance flowcharts, HR orga
 | :--- | :--- | :--- |
 | **Start Event** | Thin single circle | Exactly 1 entry trigger per process (e.g., *PO Submitted*); never 2 incoming arrows |
 | **Task / Activity** | Rounded rectangle | **Verb + Noun** label (*Verify Invoice*, *Approve Credit Limit*), strictly inside **1 owner lane** |
-| **Exclusive Gateway (XOR)** | Diamond (`X` optional) | **>= 2 labeled outgoing paths** (`Yes` / `No`, `>= $10k` / `< $10k`); zero unlabeled branches! |
+| **Exclusive Gateway (XOR)** | Diamond (`X` optional) | **>= 2 labeled outgoing paths** (`Yes` / `No`, `>= $10k` / `< $10k`); zero unlabeled branches |
 | **Parallel Gateway (AND)** | Diamond (`+`) | Pair every split with a matching join when both tracks must complete |
-| **Sub-Process** | Rounded rect w/ `[+]` | Collapse steps > 6 nodes onto a linked child page (keeps main page printable on A4/A3!) |
+| **Sub-Process** | Rounded rect w/ `[+]` | Collapse steps > 6 nodes onto a linked child page (keeps main page printable on A4/A3) |
 | **End Event** | Thick border circle | Clear outcome state (*Paid*, *Rejected & Notified*, *Archived*) |
 | **Message Flow** | Dashed arrow w/ open circle | ONLY between **separate Pools** (e.g., Customer ↔ Company), never inside one pool |
 
-### Pre-Release BPMN QA Checklist
-- [ ] Every path starting at **Start** reaches a valid **End** (zero dead-ends / infinite loops!).
-- [ ] Swimlane boundaries represent **roles/systems**, not people's personal names (*AP Clerk*, not *Ali*).
-- [ ] Exception paths (rework, rejection, timeout escalation) drawn distinctly below/opposite the happy path.
-- [ ] Legend box documents symbols, version, owner, effective date, and review cycle.
+### Connector Glue & Alignment Hygiene (`[_58unU7iLWw]`, `[7rIkVdL82vQ]`, `[EuWLS-s5zbY]`, `[56upl-GYflU]`)
+- **Glue to Shape Body, NOT Edge Ports:** Dragging connectors onto the **body of the shape** lets Visio auto-select the cleanest port and keeps arrows straight when shapes move (`[_58unU7iLWw]`).
+- **AutoConnect:** Hover over shapes to use Visio blue quick-connect arrows (`[7gXeA28u46E]`, `[7rIkVdL82vQ]`).
+- **Alignment & Spacing:** Select group -> `Home > Arrange > Align` (`Align Top` / `Align Bottom`) and `Position > Distribute Horizontally / Vertically` (`[EuWLS-s5zbY]`, `[56upl-GYflU]`).
+- **Line Styling:** `Home > Shape Styles > Line` controls `Weight`, `Dashes`, and `Arrows`; use `Gradient fill` carefully to highlight critical paths (`[_58unU7iLWw]`, `[yVOmB4qsL4c]`).
 
 ---
 
-## 2. Excel → Visio Data Visualizer (Two-Way Process & Org Chart Sync)
+## 2. Excel → Visio Data Visualizer & Org Chart Summary
 
-### Process Flowchart Table Schema (CSV/XLSX `tblProcess`)
+*(For full Data Checker recovery, Shape Data types, `Color by value` HEX coloring & `40%` transparency, see `visio-data-visualizer-and-data-graphics`!)*
+
+### Process Flowchart Table Schema (`tblProcess`)
+Starter CSV: [`../../../templates/visio_data_visualizer_schema.csv`](../../../templates/visio_data_visualizer_schema.csv)
+
 | Process Step ID | Process Step Description | Next Step ID | Connector Label | Shape Type | Function (Swimlane) | Phase |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `P010` | Receive Purchase Request | `P020` | | Start | Requester | Intake |
-| `P020` | Validate Budget Available | `P030,P040` | `Yes,No` | Decision | Finance | Review |
-| `P030` | Issue Purchase Order | `P050` | | Process | Procurement | Execute |
-| `P040` | Return with Deficit Note | `P060` | | Process | Requester | Intake |
+| `P010` | Submit Purchase Request | `P020` | | Start | Requester | Intake |
+| `P030` | Budget Available? | `"P040,P050"` | `"Yes,No"` | Decision | Finance | Review |
+| `P040` | Approve Purchase Order | `P060` | | Process | Finance | Approval |
+| `P050` | Return with Deficit Note | `P070` | | Process | Requester | Intake |
 
-*Trap:* Multiple branches in `Next Step ID` **must** match the exact count/order of comma-separated `Connector Label` values (`P030,P040` ↔ `Yes,No`)!
+*Trap:* Multiple branches in `Next Step ID` **must** be quoted in CSV and match the exact count/order of comma-separated `Connector Label` values.
 
-### Org Chart Wizard Table Schema (`tblOrgChart`)
-`EmployeeID | Name | Title | Department | ReportsToID | Location | Email | PhotoPath`
-- **Rules:** Root CEO row leaves `ReportsToID` **blank**; store `EmployeeID`/`ReportsToID` as **Text (`@`)**; verify zero circular reporting loops (`A → B → A` crashes Org Chart Wizard!); export crisp PDF at `A3 Landscape` if > 25 nodes.
+### Org Chart Wizard Table Schema (`tblOrgChart`) (`[6wt4FGjp82c]`, `[vsZoHUlWRKU]`, `[th5b1gVJw5o]`)
+`Emp_ID | Full Name | Job Title | Department | Manager_ID | Location | Email | Photo_File`
+- CEO/root leaves `Manager_ID` **blank**; store IDs as **Text (`@`)**; zero circular reporting loops; **close Excel before clicking `Finish`** (`[_58unU7iLWw]`).
 
 ---
 
-## 3. Crow's Foot ERD Conventions (Links to `access-agent-skills` & SQL)
+## 3. Crow's Foot ERD Conventions (`[EuWLS-s5zbY]`, `[hktyW5Lp0Vo]`)
 
 | Notation | Meaning | Example |
 | :--- | :--- | :--- |
@@ -51,17 +55,16 @@ Production modeling standards for printable SOPs, compliance flowcharts, HR orga
 | `||--||` | Mandatory One-to-One (`1:1`) | `EMPLOYEE` has `1` `PAYROLL_PROFILE` |
 | `}o--o{` | Conceptual Many-to-Many (`M:N`) | **Resolve via Junction Table** before physical SQL/Access build! |
 
-- Always mark **`PK`**, **`FK`**, and **`UK`** (unique key) explicitly; group entities by domain color (Master = Slate, Transaction = Green `#185C37`, Lookup = Amber).
-- Verify exact field names & data types (`VARCHAR`, `INT`, `DECIMAL(12,2)`, `DATE`) before handing off to developers or Microsoft Access!
+- Always mark **`PK`**, **`FK`**, and **`UK`** explicitly; group entities by domain color (Master = Slate, Transaction = Green `#185C37`, Lookup = Amber).
 
 ---
 
-## 4. Visio `<50 MB` Online Splitting & Print Layout Rules
-
-1. **File-Size Audit:** Rename `.vsdx` → `.zip`, inspect `visio/media/` for bloated PNG/BMP attachments. Resize embedded photos to `150 DPI` WebP/JPEG before pasting.
-2. **Modular Splitting:** Cap single `.vsdx` files at **`<= 12–15` pages** and **`< 50 MB`** (target `< 15 MB` for snappy SharePoint/Teams rendering!). Link parent overview boxes to child `.vsdx` SharePoint URLs.
-3. **Arabic RTL Swimlane Layout:** Place Start Event on the **right**, draw happy-path arrows right-to-left (`←`), align labels `Right`, widen rounded rectangles by **+20%** so Arabic glyphs never clip on PDF print.
-4. **Print / PDF Setup:** Use `A4 Landscape` (`<= 12` shapes) or `A3 Landscape` (`13–30` shapes); turn **Grid OFF**, set `0.5 cm` margins, enable **Fit to 1 sheet wide × 1 tall**, and verify vector text remains selectable in PDF.
+## 4. Visio `<50 MB` Online Splitting, Cross-Office Sync & Print Rules
+1. **File-Size Audit:** Rename `.vsdx` → `.zip`, inspect `visio/media/`, resize rasters to `150 DPI`.
+2. **Modular Splitting:** Cap single `.vsdx` files at **`<= 12–15` pages** and **`< 50 MB`** (target `< 15 MB` for Teams/SharePoint).
+3. **Cross-Office Embed:** Copy/paste into Word/PowerPoint for double-click editing, or export workflows for SharePoint Designer (`[WtvsjuazpNM]`, `[wZFO5rJYWPs]`).
+4. **Arabic RTL:** `View > View Direction > Right-to-Left` (`[56upl-GYflU]`), Start on RIGHT, flow left, widen shapes `+20%`.
+5. **Print / PDF:** `A4 Landscape` (`<= 12` shapes) or `A3 Landscape` (`13–30` shapes); `Design > Size > Fit to Drawing` -> `File > Export > PDF` (`[YfxCs1HG8QE]`, `[uOLIW-5Ka_U]`, `[xqdjUlagkFw]`).
 
 ---
 
@@ -69,18 +72,20 @@ Production modeling standards for printable SOPs, compliance flowcharts, HR orga
 
 | Error / Issue | Cause | Resolution |
 | :--- | :--- | :--- |
-| Data Visualizer rejects Excel row | Duplicate `Process Step ID` or mismatched `Next Step ID` / `Connector Label` count | Deduplicate IDs (`P010, P020...`) and ensure every branch comma aligns 1:1 |
-| Org Chart Wizard fails / loops | Circular `ReportsToID` or orphan manager ID | Confirm every non-blank `ReportsToID` exists in `EmployeeID` & single root exists |
-| Visio Web hangs loading diagram | `> 50 MB` file or complex CAD `.dwg` layers embedded | Convert `.dwg` layer to flat background PNG at 150 DPI or split into sub-files |
-| Connectors cross through text labels | Default straight routing | Switch to **Right-Angle Connector** + **Layout → Re-Layout Page** |
-| `.vsdx` inaccessible to Mac/Linux reviewers | No local Visio desktop license | Open `.vsdx` in **draw.io** or export multi-page bookmarked PDF + SVG pack |
+| Data Visualizer rejects row | Duplicate ID or mismatched branch commas | Open **Data Checker** (`[F7HwLzQFqEY]`), deduplicate IDs, align comma counts |
+| Org Chart Wizard fails | Excel still open or circular `Manager_ID` | Close Excel (`[_58unU7iLWw]`), confirm single root & zero loops |
+| Arrows break when moving boxes | Glued to edge port instead of shape body | Re-drag connector onto the **body** of the shape (`[_58unU7iLWw]`) |
+| Visio Web hangs loading | `> 50 MB` file or raw CAD `.dwg` layers | Flatten `.dwg` to 150 DPI PNG or split into linked sub-files |
+| No Visio license on Mac/Linux | Desktop Visio is Windows-only | Open `.vsdx` in **draw.io** or ship vector PDF + SVG pack |
 
 ---
 
-## 6. Top Verified YouTube Videos (`119`-video catalog)
-- [Microsoft Visio - Tutorial for Beginners in 13 MINUTES! [FULL GUIDE]](https://www.youtube.com/watch?v=gDkTSoLI-NY) — *Skills Factory* (`503,353`v, `EN`)
-- [Microsoft Visio - Tutorial for Beginners in 14 MINS!](https://www.youtube.com/watch?v=YfxCs1HG8QE) — *Skills Factory* (`51,202`v, `EN`)
-- [The Only BPMN Tutorial You Will Ever Need To Watch](https://www.youtube.com/watch?v=Eutdbh03W5k) — *Stefano - The Agile Business Analyst* (`316,556`v, `EN`)
-- [Creating a Process Diagram in Visio from Excel 2023](https://www.youtube.com/watch?v=BDk_FUuHPzA) — *MyExcelOnline.com* (`47,799`v, `EN`)
-- [رسم المخططات بإستخدام برنامج مايكروسوفت visio](https://www.youtube.com/watch?v=okbtF9Wzqeg) — *عبد المطلب العبور* (`90,639`v, `AR`)
-- [تعلم برنامج Microsoft Visio للمبتدئين](https://www.youtube.com/watch?v=WtvsjuazpNM) — *Electrical Engineers Planet* (`15,404`v, `AR`)
+## 6. Top Verified YouTube Videos
+- `[gDkTSoLI-NY]` — Microsoft Visio - Tutorial for Beginners in 13 MINUTES! (*Skills Factory*, `503,353`v, `EN`)
+- `[YfxCs1HG8QE]` — Microsoft Visio - Tutorial for Beginners in 14 MINS! (`51,202`v, `EN`)
+- `[Eutdbh03W5k]` — The Only BPMN Tutorial You Will Ever Need To Watch (`316,556`v, `EN`)
+- `[BDk_FUuHPzA]` — Creating a Process Diagram in Visio from Excel 2023 (`47,799`v, `EN`)
+- `[81fGpNBhHPk]`, `[-WCDzjHp1C0]` — Cross-Functional / Swimlane flowcharts in Visio
+- `[okbtF9Wzqeg]` — رسم المخططات بإستخدام برنامج مايكروسوفت visio (`90,639`v, `AR`)
+- `[WtvsjuazpNM]` — تعلم برنامج Microsoft Visio للمبتدئين (`15,404`v, `AR`)
+- `[QJPAW0Fonj8]` — Employment Requisition swimlane project example
